@@ -1,0 +1,182 @@
+# Powered By Nytrix
+# NYTRIX ID - main configuration
+# Reload with /nytrixid reload (storage type and PlaceholderAPI registration need a restart).
+
+storage:
+  # Only "sqlite" is implemented in this release. The storage layer is an interface,
+  # so other backends can be added without touching the rest of the plugin.
+  type: sqlite
+  sqlite-file: database/profiles.db
+
+# How often dirty profiles are written to the database (seconds).
+autosave-seconds: 300
+# How often statistics, rank snapshot and achievements of online players are refreshed (seconds).
+stats-refresh-seconds: 30
+
+# Feature toggles. Disabled features disappear from the GUI and are refused by commands.
+features:
+  statistics: true
+  achievements: true
+  showcase: true
+  customization: true
+  friends: true
+  open-item: true
+  fabric-bridge: true
+  luckperms: true
+  placeholderapi: true
+
+gui:
+  # Minimum time between two accepted clicks in a menu (anti spam).
+  click-cooldown-ms: 150
+  # Default value of the "GUI sounds" player setting for new profiles.
+  default-sounds: true
+
+date-format: "yyyy-MM-dd"
+# Time zone used for dates. Empty = server default. Example: "Asia/Tehran"
+time-zone: ""
+
+profile:
+  default-color: purple
+  default-symbol: star
+  default-visibility: PUBLIC   # PUBLIC, FRIENDS or PRIVATE
+  # How many achievements a player may pin on their profile (also limited by the
+  # number of "showcase-slots" in menus.yml).
+  showcase-max-achievements: 3
+
+  # Selectable profile colors. "permission" is optional (empty = free for everyone).
+  colors:
+    purple:
+      name: "Purple"
+      hex: "#a855f7"
+      material: PURPLE_DYE
+      permission: ""
+    violet:
+      name: "Violet"
+      hex: "#8b5cf6"
+      material: AMETHYST_SHARD
+      permission: ""
+    magenta:
+      name: "Magenta"
+      hex: "#d946ef"
+      material: MAGENTA_DYE
+      permission: ""
+    pink:
+      name: "Pink"
+      hex: "#ec4899"
+      material: PINK_DYE
+      permission: ""
+    red:
+      name: "Red"
+      hex: "#ef4444"
+      material: RED_DYE
+      permission: ""
+    orange:
+      name: "Orange"
+      hex: "#f97316"
+      material: ORANGE_DYE
+      permission: ""
+    yellow:
+      name: "Gold"
+      hex: "#eab308"
+      material: YELLOW_DYE
+      permission: ""
+    green:
+      name: "Green"
+      hex: "#22c55e"
+      material: LIME_DYE
+      permission: ""
+    cyan:
+      name: "Cyan"
+      hex: "#06b6d4"
+      material: CYAN_DYE
+      permission: ""
+    blue:
+      name: "Blue"
+      hex: "#3b82f6"
+      material: BLUE_DYE
+      permission: ""
+    white:
+      name: "Ghost White"
+      hex: "#f5f5f5"
+      material: WHITE_DYE
+      permission: "nytrixid.color.white"
+
+  # Selectable profile symbols.
+  symbols:
+    star:
+      symbol: "★"
+      name: "Star"
+      material: NETHER_STAR
+      permission: ""
+    diamond:
+      symbol: "◆"
+      name: "Diamond"
+      material: DIAMOND
+      permission: ""
+    heart:
+      symbol: "❤"
+      name: "Heart"
+      material: RED_DYE
+      permission: ""
+    crown:
+      symbol: "♛"
+      name: "Crown"
+      material: GOLDEN_HELMET
+      permission: "nytrixid.symbol.crown"
+    bolt:
+      symbol: "⚡"
+      name: "Bolt"
+      material: LIGHTNING_ROD
+      permission: ""
+    sword:
+      symbol: "⚔"
+      name: "Swords"
+      material: IRON_SWORD
+      permission: ""
+    flower:
+      symbol: "✿"
+      name: "Flower"
+      material: PINK_TULIP
+      permission: ""
+
+# Used when LuckPerms is not installed, disabled or has no data for the player.
+fallback:
+  rank: "&7Player"
+  group: "default"
+
+# Identity level = 1 + points / points-per-level (capped at max-level).
+level:
+  points-per-level: 100
+  max-level: 100
+  points:
+    per-playtime-hour: 5
+    per-achievement: 25
+    per-friend: 5
+
+friends:
+  max-friends: 50
+  notify-on-join: true
+
+# Values returned by %nytrixid_...% when data is not available.
+placeholders:
+  fallback-number: "0"
+  fallback-text: "-"
+  no-badge: ""
+
+# Clickable item that opens the profile.
+open-item:
+  material: NETHER_STAR
+  name: "&#a855f7&lNYTRIX &d&lID"
+  lore:
+    - "&7Right-click to open your profile"
+  custom-model-data: 0
+  # Hotbar slot 0-8 (and inventory slots up to 35).
+  slot: 8
+  # Given on join / respawn when the slot is free (or the player has none).
+  give-on-join: true
+  # Prevent moving, dropping and swapping the item.
+  lock-slot: true
+
+# Plugin-message bridge for the future Fabric client mod (see README).
+fabric:
+  channel: "nytrixid:main"

@@ -1,0 +1,121 @@
+# Powered By Nytrix
+# Statistics shown in the Statistics menu.
+#
+# source:
+#   VANILLA  - read from Minecraft's own statistics (list them under "vanilla", values are summed
+#              and divided by "divisor"). Only works for UNTYPED Bukkit Statistic constants.
+#   TRACKED  - counted by NYTRIX ID itself (currently: blocks_broken).
+#   EXTERNAL - never collected by this plugin. The value is only shown after another plugin or an
+#              admin recorded it (API: NytrixIdApi.addStat, command: /nytrixid admin stat).
+#              Nothing is invented: an EXTERNAL stat stays hidden until it exists.
+# format: NUMBER, DURATION (value in seconds) or DISTANCE (value in centimetres)
+# Placeholders in lore: {name} {value} {raw}
+
+statistics:
+  playtime:
+    enabled: true
+    name: "&#a855f7Playtime"
+    icon: CLOCK
+    source: VANILLA
+    format: DURATION
+    vanilla: [PLAY_ONE_MINUTE]
+    divisor: 20
+    lore:
+      - "&7Total time played"
+      - ""
+      - "&8» &f{value}"
+  kills:
+    enabled: true
+    name: "&cPlayer Kills"
+    icon: IRON_SWORD
+    source: VANILLA
+    format: NUMBER
+    vanilla: [PLAYER_KILLS]
+    divisor: 1
+    lore:
+      - "&7Players you have defeated"
+      - ""
+      - "&8» &f{value}"
+  mob_kills:
+    enabled: true
+    name: "&6Mob Kills"
+    icon: ZOMBIE_HEAD
+    source: VANILLA
+    format: NUMBER
+    vanilla: [MOB_KILLS]
+    divisor: 1
+    lore:
+      - "&7Monsters you have slain"
+      - ""
+      - "&8» &f{value}"
+  deaths:
+    enabled: true
+    name: "&8Deaths"
+    icon: SKELETON_SKULL
+    source: VANILLA
+    format: NUMBER
+    vanilla: [DEATHS]
+    divisor: 1
+    lore:
+      - "&7Times you have died"
+      - ""
+      - "&8» &f{value}"
+  wins:
+    enabled: true
+    name: "&aWins"
+    icon: GOLDEN_HELMET
+    source: EXTERNAL
+    format: NUMBER
+    vanilla: []
+    divisor: 1
+    lore:
+      - "&7Recorded by minigames"
+      - ""
+      - "&8» &f{value}"
+  losses:
+    enabled: true
+    name: "&cLosses"
+    icon: BARRIER
+    source: EXTERNAL
+    format: NUMBER
+    vanilla: []
+    divisor: 1
+    lore:
+      - "&7Recorded by minigames"
+      - ""
+      - "&8» &f{value}"
+  blocks_broken:
+    enabled: true
+    name: "&bBlocks Broken"
+    icon: DIAMOND_PICKAXE
+    source: TRACKED
+    format: NUMBER
+    vanilla: []
+    divisor: 1
+    lore:
+      - "&7Blocks broken since NYTRIX ID was installed"
+      - ""
+      - "&8» &f{value}"
+  distance:
+    enabled: true
+    name: "&eDistance Travelled"
+    icon: COMPASS
+    source: VANILLA
+    format: DISTANCE
+    vanilla:
+      - WALK_ONE_CM
+      - SPRINT_ONE_CM
+      - CROUCH_ONE_CM
+      - SWIM_ONE_CM
+      - FLY_ONE_CM
+      - AVIATE_ONE_CM
+      - BOAT_ONE_CM
+      - HORSE_ONE_CM
+      - MINECART_ONE_CM
+      - PIG_ONE_CM
+      - STRIDER_ONE_CM
+    divisor: 1
+    lore:
+      - "&7Walking, running, swimming, flying and riding"
+      - ""
+      - "&8» &f{value}"

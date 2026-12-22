@@ -1,0 +1,42 @@
+name: NYTRIX-ID
+version: '${project.version}'
+main: ir.nytrix.id.NytrixIdPlugin
+api-version: '1.21'
+description: Player identity and profile system with a native inventory GUI.
+authors: [Nytrix]
+softdepend: [LuckPerms, PlaceholderAPI]
+# Paper/Spigot download this library automatically on first start.
+libraries:
+  - org.xerial:sqlite-jdbc:3.46.1.0
+
+commands:
+  nytrixid:
+    description: Open your NYTRIX ID profile or view another player's profile.
+    usage: /<command> [player|friend|item|reload|admin|help]
+    aliases: [profile]
+
+permissions:
+  nytrixid.use:
+    description: Open your own profile and use settings.
+    default: true
+  nytrixid.view:
+    description: View other players' profiles.
+    default: true
+  nytrixid.customize:
+    description: Customize color, symbol, badge and showcase.
+    default: true
+  nytrixid.friends:
+    description: Use the friend system.
+    default: true
+  nytrixid.reload:
+    description: Reload the configuration.
+    default: op
+  nytrixid.admin:
+    description: Admin tools and bypass of profile privacy.
+    default: op
+    children:
+      nytrixid.use: true
+      nytrixid.view: true
+      nytrixid.customize: true
+      nytrixid.friends: true
+      nytrixid.reload: true

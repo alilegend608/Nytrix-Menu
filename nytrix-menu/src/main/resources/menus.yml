@@ -1,0 +1,782 @@
+# Powered By Nytrix
+# GUI layout. Every item has: slot, material, name, lore, glow (optional), custom-model-data (optional).
+# To hide an item set "enabled: false" on it. Slots outside the inventory are ignored.
+# Placeholders available in most items:
+#   {name} {display_name} {colored_name} {symbol} {color} {color_name} {rank} {group} {level}
+#   {points} {next_points} {playtime} {joined} {last_seen} {status} {badge} {badge_symbol}
+#   {friends} {requests} {ach_done} {ach_total} {visibility} {kills} {deaths} {wins} {losses}
+# Paginated menus use "content-slots" for entries and the items previous / next / page-info / empty.
+
+style:
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  accent:
+    material: PURPLE_STAINED_GLASS_PANE
+    name: " "
+
+menus:
+  # ------------------------------------------------------------------ main hub
+  main:
+    title: "&8» &5&lNYTRIX &d&lID"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 36, 37, 38, 39, 41, 42, 43, 44]
+    items:
+      head:
+        slot: 22
+        material: PLAYER_HEAD
+        name: "{colored_name}"
+        lore:
+          - "&8Identity card"
+          - ""
+          - "&7Display name: &f{display_name}"
+          - "&7Rank: &f{rank}"
+          - "&7Group: &f{group}"
+          - "&7Level: &d{level}"
+          - "&7Playtime: &f{playtime}"
+          - "&7Joined: &f{joined}"
+          - ""
+          - "&dClick &7to open your profile"
+      statistics:
+        slot: 11
+        material: WRITABLE_BOOK
+        name: "&#a855f7&lStatistics"
+        lore:
+          - "&7Playtime, kills, deaths and more."
+          - ""
+          - "&dClick &7to open"
+      achievements:
+        slot: 13
+        material: GOLDEN_APPLE
+        name: "&#a855f7&lAchievements"
+        lore:
+          - "&7Completed: &d{ach_done}&8/&7{ach_total}"
+          - ""
+          - "&dClick &7to open"
+      showcase:
+        slot: 15
+        material: ITEM_FRAME
+        name: "&#a855f7&lShowcase"
+        lore:
+          - "&7Pin achievements and a badge"
+          - "&7on your profile."
+          - ""
+          - "&dClick &7to open"
+      friends:
+        slot: 29
+        material: CAKE
+        name: "&#a855f7&lFriends"
+        lore:
+          - "&7Friends: &d{friends}"
+          - "&7Pending requests: &d{requests}"
+          - ""
+          - "&dClick &7to open"
+      customization:
+        slot: 31
+        material: AMETHYST_SHARD
+        name: "&#a855f7&lCustomization"
+        lore:
+          - "&7Color: &f{color_name}"
+          - "&7Symbol: &f{symbol}"
+          - "&7Badge: &f{badge}"
+          - ""
+          - "&dClick &7to customize"
+      settings:
+        slot: 33
+        material: COMPARATOR
+        name: "&#a855f7&lSettings"
+        lore:
+          - "&7Privacy and preferences."
+          - ""
+          - "&dClick &7to open"
+      close:
+        slot: 40
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+
+  # ------------------------------------------------------------------ profile overview
+  profile:
+    title: "&8» &5{name}&8's &dProfile"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 36, 37, 38, 39, 41, 42, 43, 44]
+    # Slots used by the showcase preview (limited by profile.showcase-max-achievements).
+    showcase-slots: [31, 32, 33]
+    items:
+      head:
+        slot: 13
+        material: PLAYER_HEAD
+        name: "{colored_name}"
+        lore:
+          - "&7Display name: &f{display_name}"
+          - "&7Visibility: {visibility}"
+      rank:
+        slot: 20
+        material: NAME_TAG
+        name: "&#a855f7Rank"
+        lore:
+          - "&8» &f{rank}"
+          - "&7Group: &f{group}"
+      level:
+        slot: 21
+        material: EXPERIENCE_BOTTLE
+        name: "&#a855f7Identity Level"
+        lore:
+          - "&8» &d{level}"
+          - "&7Points: &f{points}&8/&7{next_points}"
+      playtime:
+        slot: 22
+        material: CLOCK
+        name: "&#a855f7Playtime"
+        lore:
+          - "&8» &f{playtime}"
+      joined:
+        slot: 23
+        material: WRITTEN_BOOK
+        name: "&#a855f7Joined"
+        lore:
+          - "&8» &f{joined}"
+      status:
+        slot: 24
+        material: LIME_DYE
+        name: "&#a855f7Status"
+        lore:
+          - "&8» {status}"
+      badge:
+        slot: 29
+        material: NETHER_STAR
+        name: "&#a855f7Badge"
+        lore:
+          - "&8» &f{badge}"
+      showcase-entry:
+        slot: 0
+        material: PAPER
+        name: "{name}"
+        lore:
+          - "&7{description}"
+          - ""
+          - "&7Completed: &f{date}"
+      showcase-empty:
+        slot: 0
+        material: GRAY_STAINED_GLASS_PANE
+        name: "&8Empty showcase slot"
+        lore: []
+      showcase-hidden:
+        slot: 0
+        material: GRAY_STAINED_GLASS_PANE
+        name: "&8Showcase hidden"
+        lore: []
+      statistics:
+        slot: 38
+        material: WRITABLE_BOOK
+        name: "&dStatistics"
+        lore:
+          - "&dClick &7to open"
+      achievements:
+        slot: 39
+        material: GOLDEN_APPLE
+        name: "&dAchievements"
+        lore:
+          - "&dClick &7to open"
+      showcase:
+        slot: 40
+        material: ITEM_FRAME
+        name: "&dShowcase"
+        lore:
+          - "&dClick &7to open"
+      add-friend:
+        slot: 42
+        material: LIME_DYE
+        name: "&aSend friend request"
+        lore:
+          - "&dClick &7to send a request to &f{name}"
+      friend-status:
+        slot: 42
+        material: CAKE
+        name: "&aFriends"
+        lore:
+          - "&7You are friends with &f{name}&7."
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+
+  # ------------------------------------------------------------------ statistics
+  statistics:
+    title: "&8» &5{player}&8's &dStatistics"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    items:
+      empty:
+        slot: 22
+        material: BARRIER
+        name: "&cNo statistics available"
+        lore:
+          - "&7Nothing to show here."
+      previous:
+        slot: 38
+        material: SPECTRAL_ARROW
+        name: "&dPrevious page"
+        lore:
+          - "&7Page {page}/{pages}"
+      page-info:
+        slot: 40
+        material: PAPER
+        name: "&7Page &d{page}&8/&7{pages}"
+        lore:
+          - "&7Entries: &f{total}"
+      next:
+        slot: 42
+        material: SPECTRAL_ARROW
+        name: "&dNext page"
+        lore:
+          - "&7Page {page}/{pages}"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+
+  # ------------------------------------------------------------------ achievements
+  achievements:
+    title: "&8» &5Achievements"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    items:
+      # Placeholders: {name} {description} {progress} {target} {percent} {bar} {date} {reward}
+      entry-completed:
+        slot: 0
+        material: PAPER
+        name: "{name} &8(&aCompleted&8)"
+        lore:
+          - "&7{description}"
+          - ""
+          - "{bar} &f100%"
+          - "&7Completed: &f{date}"
+          - "&7Reward: &f{reward}"
+      entry-pending:
+        slot: 0
+        material: PAPER
+        name: "{name} &8(&7In progress&8)"
+        lore:
+          - "&7{description}"
+          - ""
+          - "{bar} &f{percent}%"
+          - "&7Progress: &f{progress}&8/&f{target}"
+          - "&7Reward: &f{reward}"
+      empty:
+        slot: 22
+        material: BARRIER
+        name: "&cNo achievements configured"
+        lore: []
+      previous:
+        slot: 38
+        material: SPECTRAL_ARROW
+        name: "&dPrevious page"
+        lore:
+          - "&7Page {page}/{pages}"
+      page-info:
+        slot: 40
+        material: PAPER
+        name: "&7Page &d{page}&8/&7{pages}"
+        lore:
+          - "&7Achievements: &f{total}"
+      next:
+        slot: 42
+        material: SPECTRAL_ARROW
+        name: "&dNext page"
+        lore:
+          - "&7Page {page}/{pages}"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+
+  # ------------------------------------------------------------------ showcase
+  showcase:
+    title: "&8» &5{player}&8's &dShowcase"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 6, 7, 8]
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    items:
+      entry:
+        slot: 0
+        material: PAPER
+        name: "{name}"
+        lore:
+          - "&7{description}"
+          - ""
+          - "&7Completed: &f{date}"
+          - "{hint}"
+      entry-selected:
+        slot: 0
+        material: PAPER
+        name: "{name} &8(&aShowcased&8)"
+        lore:
+          - "&7{description}"
+          - ""
+          - "&7Completed: &f{date}"
+          - "{hint}"
+      slots-info:
+        slot: 3
+        material: ITEM_FRAME
+        name: "&#a855f7Showcase slots"
+        lore:
+          - "&7Used: &d{used}&8/&7{max}"
+      badge-display:
+        slot: 4
+        material: NETHER_STAR
+        name: "&#a855f7Badge"
+        lore:
+          - "&8» &f{badge}"
+      badges:
+        slot: 5
+        material: AMETHYST_SHARD
+        name: "&dChoose badge"
+        lore:
+          - "&dClick &7to select a badge"
+      empty:
+        slot: 22
+        material: BARRIER
+        name: "&cNothing to show"
+        lore:
+          - "&7No completed achievements to display."
+      previous:
+        slot: 38
+        material: SPECTRAL_ARROW
+        name: "&dPrevious page"
+        lore:
+          - "&7Page {page}/{pages}"
+      page-info:
+        slot: 40
+        material: PAPER
+        name: "&7Page &d{page}&8/&7{pages}"
+        lore:
+          - "&7Entries: &f{total}"
+      next:
+        slot: 42
+        material: SPECTRAL_ARROW
+        name: "&dNext page"
+        lore:
+          - "&7Page {page}/{pages}"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+
+  # ------------------------------------------------------------------ friends
+  friends:
+    title: "&8» &5Friends"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 7, 8]
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    items:
+      tab-friends:
+        slot: 2
+        material: CAKE
+        name: "&#a855f7Friends &8(&f{count}&8)"
+        lore:
+          - "&7Your friends and their status."
+      tab-incoming:
+        slot: 4
+        material: WRITABLE_BOOK
+        name: "&#a855f7Incoming requests &8(&f{count}&8)"
+        lore:
+          - "&7Requests waiting for your answer."
+      tab-outgoing:
+        slot: 6
+        material: PAPER
+        name: "&#a855f7Sent requests &8(&f{count}&8)"
+        lore:
+          - "&7Requests you have sent."
+      # Placeholders: {name} {status}
+      entry-friend:
+        slot: 0
+        material: PLAYER_HEAD
+        name: "&f{name}"
+        lore:
+          - "&7Status: {status}"
+          - ""
+          - "&dLeft-click &7to view profile"
+          - "&cShift + right-click &7to remove"
+      entry-incoming:
+        slot: 0
+        material: PLAYER_HEAD
+        name: "&f{name}"
+        lore:
+          - "&7Wants to be your friend."
+          - ""
+          - "&aLeft-click &7to accept"
+          - "&cRight-click &7to reject"
+      entry-outgoing:
+        slot: 0
+        material: PLAYER_HEAD
+        name: "&f{name}"
+        lore:
+          - "&7Waiting for an answer."
+          - ""
+          - "&cRight-click &7to cancel"
+      empty:
+        slot: 22
+        material: BARRIER
+        name: "&cNothing here yet"
+        lore:
+          - "&7Use &d/nytrixid friend add <player>"
+          - "&7or the button on a player's profile."
+      previous:
+        slot: 38
+        material: SPECTRAL_ARROW
+        name: "&dPrevious page"
+        lore:
+          - "&7Page {page}/{pages}"
+      page-info:
+        slot: 40
+        material: PAPER
+        name: "&7Page &d{page}&8/&7{pages}"
+        lore:
+          - "&7Entries: &f{total}"
+      next:
+        slot: 42
+        material: SPECTRAL_ARROW
+        name: "&dNext page"
+        lore:
+          - "&7Page {page}/{pages}"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+
+  # ------------------------------------------------------------------ option pickers
+  # Placeholders in "option": {name} {state} {detail}
+  picker-color:
+    title: "&8» &5Profile color"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    items:
+      option:
+        slot: 0
+        material: PAPER
+        name: "{name}"
+        lore:
+          - "{detail}"
+          - ""
+          - "{state}"
+      empty:
+        slot: 22
+        material: BARRIER
+        name: "&cNo options configured"
+        lore: []
+      previous:
+        slot: 38
+        material: SPECTRAL_ARROW
+        name: "&dPrevious page"
+        lore:
+          - "&7Page {page}/{pages}"
+      page-info:
+        slot: 40
+        material: PAPER
+        name: "&7Page &d{page}&8/&7{pages}"
+        lore: []
+      next:
+        slot: 42
+        material: SPECTRAL_ARROW
+        name: "&dNext page"
+        lore:
+          - "&7Page {page}/{pages}"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+  picker-symbol:
+    title: "&8» &5Profile symbol"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 5, 6, 7, 8]
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    items:
+      option:
+        slot: 0
+        material: PAPER
+        name: "{name}"
+        lore:
+          - "&7Symbol: &f{detail}"
+          - ""
+          - "{state}"
+      clear:
+        slot: 4
+        material: STRUCTURE_VOID
+        name: "&cNo symbol"
+        lore:
+          - "&dClick &7to remove your symbol"
+      empty:
+        slot: 22
+        material: BARRIER
+        name: "&cNo options configured"
+        lore: []
+      previous:
+        slot: 38
+        material: SPECTRAL_ARROW
+        name: "&dPrevious page"
+        lore:
+          - "&7Page {page}/{pages}"
+      page-info:
+        slot: 40
+        material: PAPER
+        name: "&7Page &d{page}&8/&7{pages}"
+        lore: []
+      next:
+        slot: 42
+        material: SPECTRAL_ARROW
+        name: "&dNext page"
+        lore:
+          - "&7Page {page}/{pages}"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+  picker-badge:
+    title: "&8» &5Profile badge"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 5, 6, 7, 8]
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34]
+    items:
+      option:
+        slot: 0
+        material: PAPER
+        name: "{name}"
+        lore:
+          - "&7{detail}"
+          - ""
+          - "{state}"
+      clear:
+        slot: 4
+        material: STRUCTURE_VOID
+        name: "&cNo badge"
+        lore:
+          - "&dClick &7to remove your badge"
+      empty:
+        slot: 22
+        material: BARRIER
+        name: "&cNo badges configured"
+        lore: []
+      previous:
+        slot: 38
+        material: SPECTRAL_ARROW
+        name: "&dPrevious page"
+        lore:
+          - "&7Page {page}/{pages}"
+      page-info:
+        slot: 40
+        material: PAPER
+        name: "&7Page &d{page}&8/&7{pages}"
+        lore: []
+      next:
+        slot: 42
+        material: SPECTRAL_ARROW
+        name: "&dNext page"
+        lore:
+          - "&7Page {page}/{pages}"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+
+  # ------------------------------------------------------------------ customization
+  customization:
+    title: "&8» &5Customization"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+    items:
+      preview:
+        slot: 13
+        material: PLAYER_HEAD
+        name: "{colored_name}"
+        lore:
+          - "&8Live preview"
+          - "&7Badge: &f{badge}"
+      color:
+        slot: 20
+        material: PURPLE_DYE
+        name: "&#a855f7&lProfile color"
+        lore:
+          - "&7Current: &f{color_name}"
+          - ""
+          - "&dClick &7to change"
+      symbol:
+        slot: 22
+        material: NETHER_STAR
+        name: "&#a855f7&lProfile symbol"
+        lore:
+          - "&7Current: &f{symbol}"
+          - ""
+          - "&dClick &7to change"
+      badge:
+        slot: 24
+        material: AMETHYST_SHARD
+        name: "&#a855f7&lProfile badge"
+        lore:
+          - "&7Current: &f{badge}"
+          - ""
+          - "&dClick &7to change"
+      visibility:
+        slot: 30
+        material: ENDER_EYE
+        name: "&#a855f7&lProfile visibility"
+        lore:
+          - "&7Current: {visibility}"
+          - ""
+          - "&dClick &7to cycle"
+      showcase:
+        slot: 32
+        material: ITEM_FRAME
+        name: "&#a855f7&lShowcase"
+        lore:
+          - "&7Choose the achievements shown"
+          - "&7on your profile."
+          - ""
+          - "&dClick &7to edit"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []
+
+  # ------------------------------------------------------------------ settings
+  # Placeholders: {state} (toggles) and {visibility}
+  settings:
+    title: "&8» &5Settings"
+    rows: 5
+    filler: true
+    accent-slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 36, 37, 38, 39, 40, 41, 42, 43, 44]
+    items:
+      visibility:
+        slot: 11
+        material: ENDER_EYE
+        name: "&#a855f7&lProfile visibility"
+        lore:
+          - "&7Who may open your profile."
+          - ""
+          - "&7Current: {visibility}"
+          - "&dClick &7to cycle"
+      friend-requests:
+        slot: 13
+        material: CAKE
+        name: "&#a855f7&lFriend requests"
+        lore:
+          - "&7Allow other players to send you"
+          - "&7friend requests."
+          - ""
+          - "&7Current: {state}"
+          - "&dClick &7to toggle"
+      show-stats:
+        slot: 15
+        material: WRITABLE_BOOK
+        name: "&#a855f7&lPublic statistics"
+        lore:
+          - "&7Show playtime and statistics"
+          - "&7to other players."
+          - ""
+          - "&7Current: {state}"
+          - "&dClick &7to toggle"
+      show-showcase:
+        slot: 29
+        material: ITEM_FRAME
+        name: "&#a855f7&lPublic showcase"
+        lore:
+          - "&7Show your pinned achievements"
+          - "&7and badge to other players."
+          - ""
+          - "&7Current: {state}"
+          - "&dClick &7to toggle"
+      show-online:
+        slot: 31
+        material: LIME_DYE
+        name: "&#a855f7&lOnline status"
+        lore:
+          - "&7Show when you are online."
+          - ""
+          - "&7Current: {state}"
+          - "&dClick &7to toggle"
+      gui-sounds:
+        slot: 33
+        material: NOTE_BLOCK
+        name: "&#a855f7&lGUI sounds"
+        lore:
+          - "&7Play a sound when clicking."
+          - ""
+          - "&7Current: {state}"
+          - "&dClick &7to toggle"
+      back:
+        slot: 36
+        material: ARROW
+        name: "&7Back"
+        lore: []
+      close:
+        slot: 44
+        material: BARRIER
+        name: "&cClose"
+        lore: []

@@ -1,0 +1,145 @@
+# Powered By Nytrix
+# Achievement and badge definitions.
+#
+# type:
+#   STAT    - progress is the value of the statistic "stat" (see statistics.yml)
+#   FRIENDS - progress is the number of friends
+#   MANUAL  - completed only through the API or /nytrixid admin grant
+# target: value needed to complete (MANUAL achievements use 1)
+# reward.commands: run from the console once on completion. Placeholders: {player} {uuid}
+# reward.description: shown in the menu (optional)
+# IDs must match [a-z0-9_-]+
+
+achievements:
+  first_steps:
+    name: "&aFirst Steps"
+    description: "Play for 10 minutes."
+    icon: LEATHER_BOOTS
+    type: STAT
+    stat: playtime
+    target: 600
+  regular:
+    name: "&bRegular"
+    description: "Play for 10 hours."
+    icon: CLOCK
+    type: STAT
+    stat: playtime
+    target: 36000
+    reward:
+      description: "16 experience bottles"
+      commands:
+        - "give {player} experience_bottle 16"
+  veteran:
+    name: "&6Veteran"
+    description: "Play for 100 hours."
+    icon: GOLDEN_APPLE
+    type: STAT
+    stat: playtime
+    target: 360000
+  first_blood:
+    name: "&cFirst Blood"
+    description: "Defeat another player."
+    icon: IRON_SWORD
+    type: STAT
+    stat: kills
+    target: 1
+  warrior:
+    name: "&4Warrior"
+    description: "Defeat 25 players."
+    icon: DIAMOND_SWORD
+    type: STAT
+    stat: kills
+    target: 25
+  monster_hunter:
+    name: "&2Monster Hunter"
+    description: "Slay 500 monsters."
+    icon: ZOMBIE_HEAD
+    type: STAT
+    stat: mob_kills
+    target: 500
+  miner:
+    name: "&3Miner"
+    description: "Break 5,000 blocks."
+    icon: DIAMOND_PICKAXE
+    type: STAT
+    stat: blocks_broken
+    target: 5000
+  explorer:
+    name: "&eExplorer"
+    description: "Travel 50 kilometres."
+    icon: COMPASS
+    type: STAT
+    stat: distance
+    target: 5000000
+  social:
+    name: "&dSocial"
+    description: "Make your first friend."
+    icon: CAKE
+    type: FRIENDS
+    target: 1
+  popular:
+    name: "&5Popular"
+    description: "Have 10 friends."
+    icon: PLAYER_HEAD
+    type: FRIENDS
+    target: 10
+  champion:
+    name: "&6Champion"
+    description: "Win 10 matches (recorded by minigames)."
+    icon: GOLDEN_HELMET
+    type: STAT
+    stat: wins
+    target: 10
+
+# Badges can be selected in Customization. A badge is unlocked when
+# "requires-achievement" is completed and the player has "permission" (both optional).
+badges:
+  member:
+    name: "&7Member"
+    symbol: "◆"
+    icon: IRON_NUGGET
+    description: "Available to everyone."
+    requires-achievement: ""
+    permission: ""
+  hunter:
+    name: "&cHunter"
+    symbol: "⚔"
+    icon: IRON_SWORD
+    description: "Earned by completing First Blood."
+    requires-achievement: first_blood
+    permission: ""
+  miner:
+    name: "&3Miner"
+    symbol: "⛏"
+    icon: DIAMOND_PICKAXE
+    description: "Earned by completing Miner."
+    requires-achievement: miner
+    permission: ""
+  veteran:
+    name: "&6Veteran"
+    symbol: "✪"
+    icon: GOLDEN_APPLE
+    description: "Earned by completing Veteran."
+    requires-achievement: veteran
+    permission: ""
+  social:
+    name: "&dSocial"
+    symbol: "❤"
+    icon: CAKE
+    description: "Earned by completing Social."
+    requires-achievement: social
+    permission: ""
+  champion:
+    name: "&6Champion"
+    symbol: "♛"
+    icon: GOLDEN_HELMET
+    description: "Earned by completing Champion."
+    requires-achievement: champion
+    permission: ""
+  supporter:
+    name: "&#a855f7Supporter"
+    symbol: "✧"
+    icon: AMETHYST_SHARD
+    description: "Granted with the permission nytrixid.badge.supporter."
+    requires-achievement: ""
+    permission: "nytrixid.badge.supporter"

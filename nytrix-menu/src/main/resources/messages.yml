@@ -1,0 +1,94 @@
+# Powered By Nytrix
+# All player-facing messages. Colors: legacy "&" codes and hex "&#rrggbb".
+# Set a message to "" to disable it.
+
+prefix: "&#a855f7&lNYTRIX ID &8» &7"
+
+messages:
+  no-permission: "&cYou do not have permission to do that."
+  players-only: "&cThis command can only be used by players."
+  feature-disabled: "&cThis feature is disabled."
+  player-not-found: "&cThat player has never joined this server."
+  invalid-name: "&cThat is not a valid player name."
+  profile-private: "&cThat profile is private."
+  profile-loading: "&cYour profile is still loading, please try again in a moment."
+  internal-error: "&cSomething went wrong. Please try again later."
+  reloaded: "&aConfiguration reloaded."
+  reload-failed: "&cReload failed, see the console."
+  open-item-given: "&aYou received the profile item."
+  open-item-disabled: "&cThe profile item is disabled."
+  help:
+    - "&#a855f7&lNYTRIX ID &7commands"
+    - "&d/nytrixid &8- &7open your profile"
+    - "&d/nytrixid <player> &8- &7view a profile"
+    - "&d/nytrixid friend <add|accept|reject|remove|list> [player] &8- &7friends"
+    - "&d/nytrixid item &8- &7get the profile item"
+    - "&d/nytrixid reload &8- &7reload the configuration"
+    - "&d/nytrixid admin <stat|grant|revoke|save> &8- &7admin tools"
+
+  customize:
+    saved: "&aSaved."
+    invalid: "&cInvalid selection."
+    locked: "&cYou have not unlocked that option."
+    limit: "&cYou cannot select more than the allowed amount."
+
+  friend:
+    usage: "&cUsage: /nytrixid friend <add|accept|reject|remove|list> [player]"
+    request-sent: "&7Friend request sent to &d{player}&7."
+    request-received: "&d{player} &7sent you a friend request. Use &d/nytrixid friend accept {player}&7."
+    now-friends: "&7You are now friends with &d{player}&7."
+    request-rejected: "&7Request from &d{player} &7removed."
+    request-cancelled: "&7Request to &d{player} &7cancelled."
+    request-rejected-notify: "&d{player} &7declined your friend request."
+    friend-removed: "&d{player} &7is no longer your friend."
+    friend-removed-notify: "&d{player} &7removed you from their friends."
+    pending: "&7You have &d{count} &7pending friend request(s). Open &d/nytrixid &7to answer."
+    joined: "&7Your friend &d{player} &7joined the server."
+    self: "&cYou cannot add yourself."
+    unknown-player: "&cThat player has never joined this server."
+    already-friends: "&cYou are already friends."
+    duplicate: "&cYou already sent a request to that player."
+    disabled: "&cThat player does not accept friend requests."
+    limit-self: "&cYou have reached the maximum number of friends."
+    limit-target: "&cThat player has reached the maximum number of friends."
+    no-request: "&cThere is no such request."
+    not-friends: "&cYou are not friends with that player."
+    error: "&cThe friend action failed. Please try again."
+
+  achievement:
+    completed: "&#a855f7&lACHIEVEMENT &8» &f{name}"
+
+  admin:
+    usage: "&cUsage: /nytrixid admin <stat <add|set> <player> <key> <value> | grant <player> <id> | revoke <player> <id> | save>"
+    not-online: "&cThat player must be online."
+    bad-number: "&cInvalid number."
+    bad-key: "&cInvalid statistic key."
+    stat-readonly: "&cThat statistic is read from Minecraft and cannot be edited."
+    stat-updated: "&7Statistic &d{key} &7of &d{player} &7is now &d{value}&7."
+    unknown-achievement: "&cUnknown achievement."
+    granted: "&7Granted &d{id} &7to &d{player}&7."
+    revoked: "&7Revoked &d{id} &7from &d{player}&7."
+    saved: "&aAll profiles saved."
+
+  gui:
+    enabled: "&aEnabled"
+    disabled: "&cDisabled"
+    hidden: "&8Hidden"
+    none: "&8None"
+    unknown: "&8Unknown"
+    online: "&aOnline"
+    offline: "&7Offline"
+    state-selected: "&aSelected"
+    state-locked: "&cLocked"
+    state-available: "&7Click to select"
+    click-toggle: "&7Click to select or deselect"
+    visibility:
+      public: "&aPublic"
+      friends: "&eFriends only"
+      private: "&cPrivate"
+
+  format:
+    day: "d"
+    hour: "h"
+    minute: "m"
+    second: "s"
